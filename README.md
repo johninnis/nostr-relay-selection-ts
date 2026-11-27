@@ -139,7 +139,7 @@ A non-DM route may have an empty `relays` when your inputs name no relay (the au
 
 ## Read many authors
 
-`routeAuthorReads(authors, directory, policy?)` plans which outbox relays to read a set of authors from. Greedy set cover groups authors who share a relay; each author is read from up to `redundancy` relays; each route's authors are chunked to at most `maxAuthorsPerFilter`. Authors with no usable outbox (no kind 10002, no write entries, or all blocked) are read from `fallbackRelays` in a final route, which is omitted when no fallback relay remains. No route ever has an empty `relays`.
+`routeAuthorReads(authors, directory, policy?)` plans which outbox relays to read a set of authors from. Greedy set cover groups authors who share a relay, ties going to the relay seen first ([ADR-0021](docs/adr/0021-author-reads-are-planned-by-greedy-set-cover-with-ties-to-the-relay-seen-first.md)); each author is read from up to `redundancy` relays; each route's authors are chunked to at most `maxAuthorsPerFilter`. Authors with no usable outbox (no kind 10002, no write entries, or all blocked) are read from `fallbackRelays` in a final route, which is omitted when no fallback relay remains. No route ever has an empty `relays`.
 
 ```ts
 for (const route of routeAuthorReads(followed, directory, { fallbackRelays, maxAuthorsPerFilter: 200, redundancy: 3 })) {

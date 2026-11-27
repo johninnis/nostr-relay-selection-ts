@@ -26,11 +26,7 @@ const bestOf = (candidates: ReadonlyArray<Candidate>): Candidate | null =>
     null,
   )
 
-/*
- * Greedy set cover: repeatedly pick the relay that reaches the most authors who
- * are still below the redundancy target, until no relay reaches such an author.
- * Ties go to the relay seen first, so the plan is deterministic.
- */
+// Deliberate: greedy set cover, ties to the relay seen first — see ADR-0021
 const greedyCover = (candidates: ReadonlyArray<Candidate>, redundancy: number): ReadonlyArray<Candidate> => {
   const coverage = new Map<PublicKey, number>()
   const needing = (candidate: Candidate): Candidate => ({
